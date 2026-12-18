@@ -1,2 +1,67 @@
-# avsof-bisco-enrico-exec-tracing
-AVSOF Bisco Enrico Exec Trace • A debugging skill for Codex and compatible agents. Follow one failing request, see the values behind each branch and find where the result diverges.
+<p align="center"><img src="avsof.png" width="82" height="82" alt="AVSOF"></p>
+
+# AVSOF Bisco Enrico Exec Trace
+
+**Find the first decision that turned a valid input into a wrong result.** This debugging skill guides a coding assistant through one failing case and asks it to show the evidence at each step.
+
+> “I type `STAR`. Why does the app show **Home** instead of **Favorites**? The SQL query succeeds.”
+
+## Follow one value across four transformations
+
+The app replaces a word with a number, maps that number to a symbol, chooses an image and looks up the image's label in SQLite. Here is a small example you can run in Python 3.
+
+| Step | Expected | Observed |
+| --- | --- | --- |
+| 1. Text to number | `STAR` becomes `0` | The lookup returns `0`, then `or 1` replaces it with `1`. |
+| 2. Number to symbol | `0` selects ★ | `1` selects ⌂ |
+| 3. Symbol to image | ★ selects `star.png` | ⌂ selects `home.png` |
+| 4. Image to database label | `star.png` returns **Favorites** | `home.png` returns **Home** |
+
+```python
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE icons (image TEXT PRIMARY KEY, label TEXT)")
+db.executemany("INSERT INTO icons VALUES (?, ?)", [
+    ("star.png", "Favorites"), ("home.png", "Home")
+])
+
+def label_for(text):
+    codes = {"STAR": 0, "HOME": 1}
+    code = codes.get(text) or 1
+    symbol = {0: "★", 1: "⌂"}[code]
+    image = {"★": "star.png", "⌂": "home.png"}[symbol]
+    row = db.execute("SELECT label FROM icons WHERE image = ?", (image,)).fetchone()
+    return code, symbol, image, row[0]
+
+print(label_for("STAR"))
+```
+
+**First divergence, step 1.** Python treats zero as false in `or 1`. The app silently switches to the home icon before it builds the query. The database returns the right label for the wrong image.
+
+**One-line fix.** Use `code = codes.get(text, 1)`. The default now applies only to a missing key. Run the same case again. `STAR` should return `(0, '★', 'star.png', 'Favorites')`. Both `HOME` and an unknown word should still return **Home**.
+
+## Get started
+
+[Read the skill](SKILL.md) · [Download the packaged plugin, version 1.0.0](avsof-bisco-enrico-exec-tracing-1.0.0.zip?raw=true)
+
+For a project-local installation, review [SKILL.md](SKILL.md) and save it as `.agents/skills/avsof-bisco-enrico-exec-tracing/SKILL.md` in a project you control. Alternatively, extract the ZIP and copy its `skills/avsof-bisco-enrico-exec-tracing` folder into your project's `.agents/skills/` directory. In a session with access to that project, ask:
+
+```text
+$avsof-bisco-enrico-exec-tracing Trace this request from the API to the screen.
+Show the first branch that changes the result. Explain only, without modifying code.
+```
+
+You can ask in your own language. For example, “Fammi vedere in quale funzione si perde il dato e perché.” Follow up with a step number to inspect a particular decision.
+
+## What you need
+
+Provide a reproducible case, its expected outcome and whatever source or sanitized logs you can share. A code-only walkthrough identifies likely branches. A runtime trace also needs evidence of the execution. The skill distinguishes these cases and flags unverified steps.
+
+The ZIP contains the skill, its display settings, the AVSOF icon and a Codex manifest at `.codex-plugin/plugin.json`. It adds no background process, remote server or analytics collector. The host application's permissions and data handling still apply.
+
+## Feedback
+
+For a reproducible issue, include the expected result, the observed result and a minimal sanitized example. Do not post credentials, private logs, customer records or proprietary source.
+
+Created by **Enrico Bisco** · [AVSOF](https://avsof.com/)
