@@ -60,7 +60,7 @@ print(label_for("STAR"))
 
 ## Get started
 
-[Read the skill](SKILL.md) · [Download the packaged plugin, version 1.0.0](avsof-bisco-enrico-exec-tracing-1.0.0.zip?raw=true)
+[Read the skill](SKILL.md) · [Download the packaged plugin, version 1.0.2](avsof-bisco-enrico-exec-tracing-1.0.2.zip?raw=true) · [Skills.sh](https://www.skills.sh/enrybisco/avsof-bisco-enrico-exec-tracing/avsof-bisco-enrico-exec-tracing) · [AgentSkill.sh](https://agentskill.sh/@enrybisco/avsof-bisco-enrico-exec-tracing)
 
 For a project-local installation, review [SKILL.md](SKILL.md) and save it as `.agents/skills/avsof-bisco-enrico-exec-tracing/SKILL.md` in a project you control. Alternatively, extract the ZIP and copy its `skills/avsof-bisco-enrico-exec-tracing` folder into your project's `.agents/skills/` directory. In a session with access to that project, ask:
 
