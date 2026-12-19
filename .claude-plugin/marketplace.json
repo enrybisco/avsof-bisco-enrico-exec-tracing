@@ -1,0 +1,24 @@
+{
+  "name": "avsof-exec-trace",
+  "owner": {
+    "name": "AVSOF Bisco Enrico"
+  },
+  "plugins": [
+    {
+      "name": "avsof-bisco-enrico-exec-tracing",
+      "description": "Trace one software failure from input to visible result. Use when someone asks where a program goes wrong, why a value disappeared, which branch ran, what a function received, or why two executions diverged. Also recognize requests such as “non capisco come fa a sbagliare”, “fammi vedere dove” and “analizza dove fa errore” in a debugging conversation.",
+      "source": "./",
+      "version": "1.0.1",
+      "author": {
+        "name": "AVSOF Bisco Enrico"
+      },
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    }
+  ],
+  "metadata": {
+    "description": "Follow a failing request through real code and find the first wrong branch."
+  }
+}
