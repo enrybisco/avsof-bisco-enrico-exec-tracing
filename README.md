@@ -6,6 +6,23 @@
 
 > “I type `STAR`. Why does the app show **Home** instead of **Favorites**? The SQL query succeeds.”
 
+## Install the debugging skill
+
+Trace a bug, find a missing value or compare two execution paths in Codex or Claude Code. Review [the instructions](SKILL.md) first. With Node.js and the Skills CLI, run this from your project:
+
+```sh
+npx skills add enrybisco/avsof-bisco-enrico-exec-tracing --skill avsof-bisco-enrico-exec-tracing -a codex
+```
+
+For Claude Code, replace `codex` with `claude-code`, or use the repository marketplace instead:
+
+```text
+/plugin marketplace add enrybisco/avsof-bisco-enrico-exec-tracing
+/plugin install avsof-bisco-enrico-exec-tracing@avsof-exec-trace
+```
+
+Try “Show me the first branch where this request loses its value.” In italiano, “Fammi vedere in quale funzione si perde il dato e cosa riceve quella successiva”.
+
 ## Follow one value across four transformations
 
 The app replaces a word with a number, maps that number to a symbol, chooses an image and looks up the image's label in SQLite. Here is a small example you can run in Python 3.
