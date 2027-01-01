@@ -6,6 +6,10 @@
 
 > “I type `STAR`. Why does the app show **Home** instead of **Favorites**? The SQL query succeeds.”
 
+## Free professional use
+
+Use the skill free of charge for personal projects, paid work and internal company projects. You may share your findings with clients. The [AVSOF license](LICENSE) reserves resale of the package to the rights holder.
+
 ## Install the debugging skill
 
 Trace a bug, find a missing value or compare two execution paths in Codex or Claude Code. Review [the instructions](SKILL.md) first. With Node.js and the Skills CLI, run this from your project:
