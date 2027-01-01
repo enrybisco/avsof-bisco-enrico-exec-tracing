@@ -40,6 +40,6 @@ Illustrative Python case. The user types `STAR` and sees “Home” instead of �
 
 1. **Text to number.** In `label_for()`, `codes.get("STAR")` returns the valid ID `0`. The expression `codes.get(text) or 1` replaces zero with the fallback ID `1`. This is the first divergence.
 2. **Number to symbol.** ID `1` selects ⌂. ID `0` would have selected ★.
-3. **Symbol to image.** The app resolves ⌂ to `home.png` instead of `star.png`.
-4. **Image to database result.** SQLite executes `SELECT label FROM icons WHERE image = ?` with `home.png` and returns “Home”. The query is correct for the key it received.
-5. **Verify the fix.** Change the expression to `codes.get(text, 1)`. The same input now produces `0`, ★, `star.png` and “Favorites”. Both `HOME` and an unknown word should still produce “Home”.
+3. **Symbol to image.** The app selects the image with ID `HOUSE` for ⌂. The expected image has ID `FAVORITE`.
+4. **Image to database result.** SQLite executes `SELECT label FROM icons WHERE image = ?` with image ID `HOUSE` and returns “Home”. The query is correct for the key it received.
+5. **Verify the fix.** Change the expression to `codes.get(text, 1)`. The same input now produces `0`, ★, image ID `FAVORITE` and “Favorites”. Both `HOME` and an unknown word should still produce “Home”.
