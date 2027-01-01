@@ -86,3 +86,14 @@ The ZIP contains the skill, its display settings, the AVSOF icon and a Codex man
 For a reproducible issue, include the expected result, the observed result and a minimal sanitized example. Do not post credentials, private logs, customer records or proprietary source.
 
 Created by **Enrico Bisco** · [AVSOF](https://avsof.com/)
+
+## Privacy and security
+
+The standalone plugin provides debugging instructions. It may read the relevant example you supply, including identifiers in diagnostic output. Use synthetic data and redact secrets and personal details. It has no server, tracking or automatic transfer to AVSOF. AVSOF receives and retains no diagnostic data from this plugin. Your assistant and any separately authorized tools handle data under their own settings and policies. For assistance or a security report, contact info@avsof.com with a minimal, redacted example. Do not send access credentials.
+
+## Try three cases
+
+- Trace a text replacement from STAR to 1 to a star icon. The database shows Home. Where does the result first diverge?
+- Compare a request that returns two rows with one that returns zero. Which filter drops the second row?
+- A quantity is 8 at input and 0 in the invoice preview. Show the last verified value and the first unknown step.
+
